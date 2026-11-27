@@ -1,454 +1,463 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRICKET ZONE - Live Score & News</title>
+<title>Habibi247</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+:root{
+  --habibi-burgundy:#830010;
+  --habibi-burgundy-dark:#5f000b;
+  --habibi-border:#dedede;
+  --habibi-page:#f4f4f4;
+  --habibi-text:#292929;
 }
 
-body {
-    background: #f3f5f9;
-    color: #172033;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
 
-header {
-    background: #071b35;
-    color: white;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+body{
+  background:var(--habibi-page);
+  color:var(--habibi-text);
 }
 
-.logo {
-    font-size: 28px;
-    font-weight: bold;
-    color: #00e6a0;
+.container{
+  display:flex;
+  flex-direction:row-reverse;
+  min-height:100vh;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-    font-weight: bold;
+.demo{
+  width:70%;
+  background:#111;
+  position:relative;
 }
 
-nav a:hover {
-    color: #00e6a0;
+iframe{
+  width:100%;
+  height:100vh;
+  border:none;
 }
 
-.hero {
-    background: linear-gradient(120deg,#071b35,#075b50);
-    color: white;
-    padding: 65px 7%;
+.right{
+  width:30%;
+  padding:30px 22px;
+  background:linear-gradient(180deg,#fff,#eeece8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
 }
 
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 15px;
+.box{
+  width:100%;
+  background:#fff;
+  border:1px solid var(--habibi-border);
+  border-radius:8px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 8px 28px rgba(48,46,42,.12);
 }
 
-.hero p {
-    font-size: 17px;
-    color: #d5e5e8;
+.badge{
+  display:inline-block;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:800;
+  margin-bottom:16px;
 }
 
-.container {
-    width: 86%;
-    margin: 35px auto;
+h1{
+  font-size:34px;
+  color:var(--habibi-burgundy-dark);
+  margin-bottom:10px;
+  text-transform:uppercase;
 }
 
-.section-title {
-    font-size: 26px;
-    margin-bottom: 20px;
-    border-left: 5px solid #00b981;
-    padding-left: 12px;
+.sub{
+  font-size:17px;
+  line-height:1.5;
+  margin-bottom:22px;
+  color:#000;
 }
 
-.match-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
-    gap: 20px;
+.features{
+  display:grid;
+  gap:12px;
+  margin:22px 0;
 }
 
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 14px #00000010;
+.feature{
+  background:linear-gradient(90deg,#f7f6f3,#eeece8);
+  border:1px solid var(--habibi-border);
+  padding:14px;
+  border-radius:14px;
+  font-size:17px;
+  font-weight:700;
 }
 
-.live {
-    color: #e53935;
-    font-weight: bold;
-    font-size: 13px;
-    margin-bottom: 15px;
+.feature span{
+  color:var(--habibi-burgundy-dark);
 }
 
-.team {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    font-weight: bold;
-    font-size: 17px;
+/* Signup Button */
+.signup-btn{
+  display:inline-block;
+  margin-top:8px;
+  padding:9px 16px;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  text-decoration:none;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:800;
+  border:1px solid var(--habibi-burgundy-dark);
+  transition:.3s;
 }
 
-.score {
-    color: #087b57;
+.signup-btn:hover{
+  background:var(--habibi-burgundy-dark);
+  transform:scale(1.03);
 }
 
-.card small {
-    color: #777;
+.website-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+  font-size:14px;
+  font-weight:bold;
 }
 
-.btn {
-    background: #00a878;
-    color: white;
-    padding: 10px 18px;
-    display: inline-block;
-    border: none;
-    border-radius: 5px;
-    margin-top: 15px;
-    cursor: pointer;
+.website-row a{
+  text-decoration:none;
 }
 
-.btn:hover {
-    background: #087b57;
+.website{
+  color:var(--habibi-burgundy-dark);
 }
 
-.news-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
-    gap: 22px;
+.whatsapp-small{
+  color:#168a45;
 }
 
-.news-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 14px #00000010;
+.cta{
+  display:block;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  padding:17px;
+  border-radius:16px;
+  font-size:20px;
+  font-weight:900;
+  margin-top:22px;
+  box-shadow:0 8px 18px rgba(37,211,102,.35);
+  transition:.3s;
 }
 
-.news-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
+.cta:hover{
+  transform:scale(1.03);
+  background:#1ebe5d;
 }
 
-.news-content {
-    padding: 18px;
+/* Floating Signup Button */
+.floating-signup{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:50;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:8px;
+  font-size:18px;
+  font-weight:900;
+  border:3px solid #fff;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(32,127,104,.35);
+  transition:.3s;
+  text-decoration:none;
+  display:inline-block;
 }
 
-.news-content h3 {
-    margin-bottom: 10px;
+.floating-signup:hover{
+  transform:translateX(-50%) scale(1.08);
+  background:var(--habibi-burgundy-dark);
+  box-shadow:0 12px 25px rgba(32,127,104,.45);
 }
 
-.news-content p {
-    color: #666;
-    line-height: 1.6;
+.trust{
+  margin-top:16px;
+  color:#555;
+  font-size:14px;
+  line-height:1.5;
 }
 
-.tag {
-    color: #008c65;
-    font-size: 12px;
-    font-weight: bold;
+.footer{
+  margin-top:18px;
+  font-size:12px;
+  color:#666;
+  line-height:1.5;
 }
 
-.blog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-    gap: 20px;
+.bonus-popup{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.78);
 }
 
-.blog {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    line-height: 1.7;
+.bonus-popup[hidden]{
+  display:none;
 }
 
-table {
-    width: 100%;
-    background: white;
-    border-collapse: collapse;
-    border-radius: 10px;
-    overflow: hidden;
+.bonus-dialog{
+  position:relative;
+  width:min(100%,420px);
+  padding:34px 24px 28px;
+  border:2px solid var(--habibi-burgundy);
+  border-radius:10px;
+  background:#fff;
+  text-align:center;
+  color:var(--habibi-text);
+  box-shadow:0 18px 60px rgba(0,0,0,.35);
+  animation:popup-enter .24s ease-out;
 }
 
-th,td {
-    padding: 15px;
-    border-bottom: 1px solid #eee;
-    text-align: left;
+.bonus-close{
+  position:absolute;
+  top:8px;
+  right:12px;
+  border:0;
+  background:transparent;
+  color:var(--habibi-burgundy-dark);
+  font-size:28px;
+  line-height:1;
+  cursor:pointer;
 }
 
-th {
-    background: #071b35;
-    color: white;
+.bonus-dialog h2{
+  margin-bottom:10px;
+  color:var(--habibi-burgundy-dark);
+  font-size:30px;
 }
 
-.search {
-    padding: 13px;
-    width: 100%;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    margin-bottom: 20px;
+.bonus-dialog p{
+  margin-bottom:22px;
+  color:#455462;
+  line-height:1.5;
 }
 
-footer {
-    background: #071b35;
-    color: white;
-    text-align: center;
-    padding: 35px 15px;
-    margin-top: 50px;
+.bonus-claim{
+  display:block;
+  padding:14px 18px;
+  border-radius:8px;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  font-size:17px;
+  font-weight:800;
+  text-decoration:none;
 }
 
-footer p {
-    margin: 10px;
-    color: #bbb;
+.bonus-claim:hover{
+  background:var(--habibi-burgundy-dark);
 }
 
-@media(max-width:650px) {
-    header {
-        justify-content: center;
-        gap: 15px;
-    }
-    nav {
-        text-align: center;
-    }
-    nav a {
-        display: inline-block;
-        font-size: 13px;
-        margin: 7px;
-    }
-    .hero h1 {
-        font-size: 30px;
-    }
-    .container {
-        width: 92%;
-    }
+@keyframes popup-enter{
+  from{opacity:0;transform:translateY(10px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .bonus-dialog{animation:none}
+}
+
+@media(max-width:768px){
+  .container{
+    flex-direction:column-reverse;
+  }
+
+  .demo,
+  .right{
+    width:100%;
+  }
+
+  iframe{
+    height:500px;
+  }
+
+  .right{
+    padding:20px;
+  }
+}
+
+@media(max-width:480px){
+  h1{
+    font-size:28px;
+  }
+
+  .sub{
+    font-size:16px;
+  }
+
+  .feature{
+    font-size:16px;
+    padding:12px;
+  }
+
+  .signup-btn{
+    font-size:14px;
+    padding:8px 13px;
+  }
+
+  .cta{
+    font-size:18px;
+    padding:15px;
+  }
+
+  .website-row{
+    flex-direction:column;
+    gap:8px;
+  }
 }
 </style>
+
 </head>
 
 <body>
 
-<header>
-    <div class="logo">🏏 CRICKET ZONE</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#live">Live Scores</a>
-        <a href="#news">News</a>
-        <a href="#schedule">Schedule</a>
-        <a href="#blog">Blog</a>
-    </nav>
-</header>
+<div class="bonus-popup" id="bonusPopup" role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
+  <div class="bonus-dialog">
+    <button class="bonus-close" id="bonusClose" type="button" aria-label="Close bonus popup">&times;</button>
+    <h2 id="bonusTitle">Bonus Offer</h2>
+    <p>10% Deposit Bonus<br>15% Losing Bonus<br>3% Referral Bonus</p>
+    <a class="bonus-claim" href="https://habibi247.co/clk?src=YMFtLZxvb">Sign Up with Habibi247</a>
+  </div>
+</div>
 
-<section class="hero" id="home">
-    <h1>Welcome To Cricket Zone</h1>
-    <p>Your Ultimate Destination For Cricket Live Scores, News & Updates.</p>
-    <a href="#live" class="btn">Explore Live Scores</a>
-</section>
+<div class="container">
 
-<div class="container" id="live">
-    <h2 class="section-title">🔴 Live Cricket Scores</h2>
+  <div class="demo">
+    <a href="https://habibi247.co/clk?src=YMFtLZxvb" target="_blank" rel="noopener noreferrer" class="floating-signup">SIGN UP WITH HABIBI247</a>
+    <iframe src="https://habibi247.co/clk?src=YMFtLZxvb"></iframe>
+  </div>
 
-    <div class="match-grid">
+  <div class="right">
+    <div class="box">
 
-        <div class="card">
-            <div class="live">● DEMO LIVE SCORE</div>
-            <small>International T20</small>
-            <div class="team">
-                <span>🇮🇳 India</span>
-                <span class="score">185/4</span>
-            </div>
-            <div class="team">
-                <span>🇦🇺 Australia</span>
-                <span class="score">120/3</span>
-            </div>
-            <p>Australia need 66 runs in 42 balls.</p>
-            <button class="btn" onclick="showDetails('India vs Australia')">
-                Match Details
-            </button>
-        </div>
+  <div class="badge">HABIBI247</div>
 
-        <div class="card">
-            <div class="live">● DEMO SCORE</div>
-            <small>ODI Match</small>
-            <div class="team">
-                <span>🇵🇰 Pakistan</span>
-                <span class="score">245/6</span>
-            </div>
-            <div class="team">
-                <span>🇿🇦 South Africa</span>
-                <span class="score">Yet to bat</span>
-            </div>
-            <p>Pakistan batting first.</p>
-            <button class="btn" onclick="showDetails('Pakistan vs South Africa')">
-                Match Details
-            </button>
-        </div>
+  <h1>Get Your ID Now</h1>
 
-        <div class="card">
-            <div class="live">● DEMO SCORE</div>
-            <small>T20 League</small>
-            <div class="team">
-                <span>🔵 Mumbai</span>
-                <span class="score">178/5</span>
-            </div>
-            <div class="team">
-                <span>🟡 Chennai</span>
-                <span class="score">165/7</span>
-            </div>
-            <p>Sample league match score.</p>
-            <button class="btn" onclick="showDetails('Mumbai vs Chennai')">
-                Match Details
-            </button>
-        </div>
+  <p class="sub">
+    Fast auto website service with easy deposit support.
+    New users can start quickly through WhatsApp.
+  </p>
 
+  <div class="features">
+
+    <div class="feature">
+      Minimum Deposit: <span>₹100 Only</span>
     </div>
-</div>
 
-<div class="container" id="news">
-    <h2 class="section-title">📰 Latest Cricket News</h2>
-
-    <input type="text" id="search"
-    class="search"
-    placeholder="Search cricket news..."
-    onkeyup="searchNews()">
-
-    <div class="news-grid" id="newsList">
-
-        <div class="news-card">
-            <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=700"
-            alt="Cricket stadium">
-            <div class="news-content">
-                <span class="tag">CRICKET NEWS</span>
-                <h3>Latest International Cricket Updates</h3>
-                <p>Get the latest cricket updates, match reports and team news.</p>
-                <button class="btn" onclick="readArticle('International Cricket Updates')">Read More</button>
-            </div>
-        </div>
-
-        <div class="news-card">
-            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=700"
-            alt="Cricket match">
-            <div class="news-content">
-                <span class="tag">MATCH REPORT</span>
-                <h3>Top Cricket Matches To Watch</h3>
-                <p>Explore exciting cricket matches and important moments.</p>
-                <button class="btn" onclick="readArticle('Top Cricket Matches')">Read More</button>
-            </div>
-        </div>
-
-        <div class="news-card">
-            <img src="https://images.unsplash.com/photo-1593766827228-8737b4cd1470?w=700"
-            alt="Cricket bat and ball">
-            <div class="news-content">
-                <span class="tag">PLAYER NEWS</span>
-                <h3>Cricket Players And Their Performance</h3>
-                <p>Discover player performances, statistics and records.</p>
-                <button class="btn" onclick="readArticle('Player Performance')">Read More</button>
-            </div>
-        </div>
-
+    <div class="feature">
+      Welcome Bonus: <span>10%</span>
     </div>
-</div>
 
-<div class="container" id="schedule">
-    <h2 class="section-title">📅 Match Schedule</h2>
-
-    <table>
-        <tr>
-            <th>Teams</th>
-            <th>Format</th>
-            <th>Date</th>
-        </tr>
-        <tr>
-            <td>India vs Australia</td>
-            <td>T20</td>
-            <td>Upcoming</td>
-        </tr>
-        <tr>
-            <td>Pakistan vs England</td>
-            <td>ODI</td>
-            <td>Upcoming</td>
-        </tr>
-        <tr>
-            <td>South Africa vs New Zealand</td>
-            <td>Test</td>
-            <td>Upcoming</td>
-        </tr>
-        <tr>
-            <td>Bangladesh vs Sri Lanka</td>
-            <td>T20</td>
-            <td>Upcoming</td>
-        </tr>
-    </table>
-</div>
-
-<div class="container" id="blog">
-    <h2 class="section-title">✍️ Cricket Blogs</h2>
-
-    <div class="blog-grid">
-
-        <div class="blog">
-            <h3>🏏 History Of Cricket</h3>
-            <p>Cricket is one of the world's most popular sports. Learn about its history, evolution and different formats.</p>
-        </div>
-
-        <div class="blog">
-            <h3>⭐ Best Cricket Players</h3>
-            <p>Explore legendary cricket players, their records, achievements and memorable performances.</p>
-        </div>
-
-        <div class="blog">
-            <h3>🔥 T20 Cricket Guide</h3>
-            <p>Learn about T20 cricket, powerplay rules, batting strategies and bowling techniques.</p>
-        </div>
-
-        <div class="blog">
-            <h3>🏆 Cricket World Cup</h3>
-            <p>Discover World Cup history, winning teams and some of the greatest cricket moments.</p>
-        </div>
-
+    <div class="feature">
+      Habibi247 Signup:
+      <a
+        class="signup-btn"
+        href="https://habibi247.co/clk?src=YMFtLZxvb"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Sign Up with Habibi247
+      </a>
     </div>
+
+    <div class="feature">
+      Quick Help:
+      <span>Deposit &amp; Withdrawal Support</span>
+    </div>
+
+  </div>
+
+  <div class="website-row">
+
+    <a
+      class="website"
+      href="https://habibi247.co/clk?src=YMFtLZxvb"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🌐 https://habibi247.co/clk?src=YMFtLZxvb
+    </a>
+
+    <a
+      class="whatsapp-small"
+      href="https://wa.me/447873190819"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      💬 WhatsApp
+    </a>
+
+  </div>
+
+  <a
+    class="cta"
+    href="https://wa.me/447873190819?text=Hello%20I%20want%20new%20manual%20ID"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    📲 WhatsApp Now
+  </a>
+
+  <p class="trust">
+    ✅ Trusted Manual Support<br>
+    ✅ Simple Process<br>
+    ✅ Fast Response
+  </p>
+
+  <div class="footer">
+    18+ Only | Play Responsibly | Follow Your Local Laws | T&amp;C Apply
+  </div>
+
 </div>
 
-<footer>
-    <h2>🏏 CRICKET ZONE</h2>
-    <p>Your Daily Cricket News & Live Score Website</p>
-    <p>Home | Live Scores | News | Blogs | Contact</p>
-    <p>© 2026 Cricket Zone. All Rights Reserved.</p>
-</footer>
+  </div>
+
+</div>
 
 <script>
-function showDetails(match) {
-    alert("Match Details: " + match +
-    "\n\nThis is sample demo data. Connect a live cricket API for real scores.");
+const bonusPopup = document.getElementById('bonusPopup');
+const bonusClose = document.getElementById('bonusClose');
+
+function closeBonusPopup(){
+  bonusPopup.hidden = true;
 }
 
-function readArticle(title) {
-    alert("Opening Article: " + title);
-}
-
-function searchNews() {
-    let input = document.getElementById("search").value.toLowerCase();
-    let cards = document.querySelectorAll(".news-card");
-
-    cards.forEach(card => {
-        let text = card.innerText.toLowerCase();
-        card.style.display = text.includes(input) ? "block" : "none";
-    });
-}
+bonusClose.addEventListener('click', closeBonusPopup);
+bonusPopup.addEventListener('click', (event) => {
+  if(event.target === bonusPopup) closeBonusPopup();
+});
+document.addEventListener('keydown', (event) => {
+  if(event.key === 'Escape') closeBonusPopup();
+});
 </script>
 
 </body>
